@@ -36,16 +36,16 @@ const KABUK = [
   "./kaynakca.js?v=42",
   "./favicon.svg",
   "./manifest.webmanifest",
-  "./simgeler/simge-192.png",
-  "./simgeler/simge-512.png",
-  "./simgeler/simge-maskable-512.png",
-  "./simgeler/apple-touch-icon.png",
-  "./fontlar/Gelasio-Degisken.woff",
-  "./fontlar/Gelasio-Italik-Degisken.woff",
-  "./fontlar/Inter-400.woff",
-  "./fontlar/Inter-500.woff",
-  "./fontlar/Inter-600.woff",
-  "./fontlar/Inter-700.woff"
+  "./simge-192.png",
+  "./simge-512.png",
+  "./simge-maskable-512.png",
+  "./apple-touch-icon.png",
+  "./Gelasio-Degisken.woff",
+  "./Gelasio-Italik-Degisken.woff",
+  "./Inter-400.woff",
+  "./Inter-500.woff",
+  "./Inter-600.woff",
+  "./Inter-700.woff"
 ];
 
 // Fotoğrafların geldiği adresler (3B görüntüleyici de aynı yolla saklanır)

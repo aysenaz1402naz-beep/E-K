@@ -1199,7 +1199,7 @@ const yerler = [
     },
     modeller: [
       {
-        kendi: true, tur: "olcu", kimlik: "aspendos-bugun", dosya: "modeller/aspendos-bugun.js",
+        kendi: true, tur: "olcu", kimlik: "aspendos-bugun", dosya: "aspendos-bugun.js",
         ad: "Aspendos Tiyatrosu — bugün (ölçü modeli)", kisaAd: "★ EŞİK modeli · Bugün",
         yazar: "EŞİK projesi", olcuKaynak: { ad: "UNESCO (2015) ve Sear (2006)", adres: "https://whc.unesco.org/en/tentativelists/6036/" },
         lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
@@ -1213,7 +1213,7 @@ const yerler = [
         ]
       },
       {
-        kendi: true, tur: "olcu", kimlik: "aspendos-roma", dosya: "modeller/aspendos-roma.js",
+        kendi: true, tur: "olcu", kimlik: "aspendos-roma", dosya: "aspendos-roma.js",
         ad: "Aspendos Tiyatrosu — Roma dönemi (canlandırma)", kisaAd: "★ EŞİK modeli · Roma dönemi",
         yazar: "EŞİK projesi", olcuKaynak: { ad: "UNESCO (2015) ve Sear (2006)", adres: "https://whc.unesco.org/en/tentativelists/6036/" },
         lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
@@ -1229,7 +1229,7 @@ const yerler = [
         ]
       },
       {
-        kendi: true, tur: "olcu", kimlik: "aspendos-kent", dosya: "modeller/aspendos-kent.js",
+        kendi: true, tur: "olcu", kimlik: "aspendos-kent", dosya: "aspendos-kent.js",
         ad: "Aspendos kenti ve su kemerleri (yerleşim şeması)", kisaAd: "★ EŞİK modeli · Kent ve su kemerleri",
         yazar: "EŞİK projesi", olcuKaynak: { ad: "UNESCO (2015) ve Antalya İl Kültür ve Turizm Müdürlüğü", adres: "https://whc.unesco.org/en/tentativelists/6036/" },
         lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
@@ -1308,7 +1308,7 @@ const yerler = [
     modeller: [
       {
         kendi: true, tur: "olcu", yazar: "EŞİK projesi", lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
-        kimlik: "perge-stadyum", dosya: "modeller/perge-stadyum.js",
+        kimlik: "perge-stadyum", dosya: "perge-stadyum.js",
         ad: "Perge Stadyumu (ölçü modeli)", kisaAd: "★ EŞİK modeli · Stadyum",
         olcuKaynak: { ad: "Erdoğan, Atalay ve Yoruç Çotuk (2004), Journal of Olympic History", adres: "https://openaccess.marmara.edu.tr/bitstreams/f17e35c4-072b-4d0d-b526-ca8d05e457a8/download" },
         kamera: "65deg 58deg 240m", hedef: "0m 0m 0m",
@@ -1322,7 +1322,7 @@ const yerler = [
       },
       {
         kendi: true, tur: "olcu", yazar: "EŞİK projesi", lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
-        kimlik: "perge-kuleler", dosya: "modeller/perge-kuleler.js",
+        kimlik: "perge-kuleler", dosya: "perge-kuleler.js",
         ad: "Perge Hellenistik kapı kuleleri (ölçü modeli)", kisaAd: "★ EŞİK modeli · Kuleler",
         olcuKaynak: { ad: "Lanckoroński (1890) ve muze.gov.tr", adres: "https://archive.org/details/stdtepamphylie01lancuoft" },
         kamera: "-155deg 78deg 75m", hedef: "0m 9m 0m",
@@ -1335,7 +1335,7 @@ const yerler = [
       },
       {
         kendi: true, tur: "olcu", yazar: "EŞİK projesi", lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
-        kimlik: "perge-kuleler-tam", dosya: "modeller/perge-kuleler-tam.js",
+        kimlik: "perge-kuleler-tam", dosya: "perge-kuleler-tam.js",
         ad: "Perge kuleleri — tamamlanmış hâli (canlandırma)", kisaAd: "★ EŞİK modeli · Kuleler (canlandırma)",
         olcuKaynak: { ad: "Lanckoroński (1890), Şekil 48", adres: "https://archive.org/details/stdtepamphylie01lancuoft" },
         kamera: "-155deg 78deg 75m", hedef: "0m 10m 0m",
@@ -1421,7 +1421,7 @@ const yerler = [
     modeller: [
       {
         kendi: true, tur: "olcu", yazar: "EŞİK projesi", lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
-        kimlik: "karain-magara", dosya: "modeller/karain-magara.js",
+        kimlik: "karain-magara", dosya: "karain-magara.js",
         ad: "Karain Mağarası (kesit şeması)", kisaAd: "★ EŞİK modeli · Kesit şeması",
         olcuKaynak: { ad: "Aykurt ve Ayengin (2022), Belleten; Aydın (2017), Türkiye Jeoloji Bülteni", adres: "https://belleten.gov.tr/tam-metin/3680/tur" },
         kamera: "62deg 80deg 115m", hedef: "-6m -6m -14m",
@@ -1489,7 +1489,7 @@ const yerler = [
     modeller: [
       {
         kendi: true, tur: "olcu", yazar: "EŞİK projesi", lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
-        kimlik: "yivli-minare", dosya: "modeller/yivli-minare.js",
+        kimlik: "yivli-minare", dosya: "yivli-minare.js",
         ad: "Yivli Minare ve camisi (ölçü modeli)", kisaAd: "★ EŞİK modeli · Minare ve cami",
         olcuKaynak: { ad: "UNESCO Geçici Liste 6119", adres: "https://whc.unesco.org/en/tentativelists/6119/" },
         kamera: "-35deg 68deg 95m", hedef: "-10m 12m 0m",
@@ -1556,7 +1556,7 @@ const yerler = [
     modeller: [
       {
         kendi: true, tur: "olcu", yazar: "EŞİK projesi", lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
-        kimlik: "termessos-tiyatro", dosya: "modeller/termessos-tiyatro.js",
+        kimlik: "termessos-tiyatro", dosya: "termessos-tiyatro.js",
         ad: "Termessos Tiyatrosu (ölçü modeli)", kisaAd: "★ EŞİK modeli · Tiyatro",
         olcuKaynak: { ad: "Ancient Theatre Archive (Sear, 2006)", adres: "https://ancienttheatrearchive.com/theatre/termessus-modern-gulluk" },
         kamera: "180deg 58deg 115m", hedef: "0m 6m 8m",
@@ -1613,7 +1613,7 @@ const yerler = [
     modeller: [
       {
         kendi: true, tur: "olcu", yazar: "EŞİK projesi", lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
-        kimlik: "kizil-kule", dosya: "modeller/kizil-kule.js",
+        kimlik: "kizil-kule", dosya: "kizil-kule.js",
         ad: "Kızıl Kule (ölçü modeli)", kisaAd: "★ EŞİK modeli · Kızıl Kule",
         olcuKaynak: { ad: "Alanya Belediyesi, muze.gov.tr", adres: "https://www.alanya.bel.tr/S/811/Red-Tower" },
         kamera: "40deg 72deg 100m", hedef: "0m 14m 0m",
@@ -1627,7 +1627,7 @@ const yerler = [
       },
       {
         kendi: true, tur: "olcu", yazar: "EŞİK projesi", lisans: "CC BY 4.0", lisansAdresi: "https://creativecommons.org/licenses/by/4.0/",
-        kimlik: "alanya-tersane", dosya: "modeller/alanya-tersane.js",
+        kimlik: "alanya-tersane", dosya: "alanya-tersane.js",
         ad: "Alanya Tersanesi (ölçü modeli)", kisaAd: "★ EŞİK modeli · Tersane",
         olcuKaynak: { ad: "Alanya Belediyesi, Tersane", adres: "https://www.alanya.bel.tr/S/427/Tersane" },
         kamera: "-35deg 62deg 120m", hedef: "0m 4m 18m",
@@ -1763,12 +1763,12 @@ const SITE_KAYNAKLARI = [
     baslik: "Tahminî canlandırmalar (yapay zekâ)",
     tur: "gorsel",
     kaynaklar: [
-      { kunye: "Aspendos Antik Tiyatrosu, MS 2. yüzyıl: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "gorseller/tahmini/aspendos.jpg" },
-      { kunye: "Perge Antik Kenti, MS 2. yüzyıl: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "gorseller/tahmini/perge.jpg" },
-      { kunye: "Karain Mağarası, Buzul Çağı: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "gorseller/tahmini/karain.jpg" },
-      { kunye: "Yivli Minare, 14. yüzyıl sonu: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "gorseller/tahmini/yivli-minare.jpg" },
-      { kunye: "Termessos Antik Kenti, MS 2. yüzyıl: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "gorseller/tahmini/termessos.jpg" },
-      { kunye: "Alanya Kalesi, 1230'lar: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "gorseller/tahmini/alanya.jpg" }
+      { kunye: "Aspendos Antik Tiyatrosu, MS 2. yüzyıl: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "aspendos.jpg" },
+      { kunye: "Perge Antik Kenti, MS 2. yüzyıl: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "perge.jpg" },
+      { kunye: "Karain Mağarası, Buzul Çağı: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "karain.jpg" },
+      { kunye: "Yivli Minare, 14. yüzyıl sonu: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "yivli-minare.jpg" },
+      { kunye: "Termessos Antik Kenti, MS 2. yüzyıl: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "termessos.jpg" },
+      { kunye: "Alanya Kalesi, 1230'lar: tahminî canlandırma. EŞİK'teki kaynaklı bilgilerden yazılan tarifle yapay zekâ (Canva) ile üretildi, 10 Aralık 2026. Fotoğraf ya da belge değildir.", adres: "alanya.jpg" }
     ]
   },
   {

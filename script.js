@@ -2798,7 +2798,7 @@ const pencere = (function () {
     veri.duraklar.unshift({
       id: "tahmini", etiket: "Tahminî canlandırma", altBaslik: t[1], tur: "tahmini",
       donem: t[1] + " · " + t[2], hiza: null, belgeler: [], kaynak: [],
-      gorsel: "gorseller/tahmini/" + t[0] + ".jpg",
+      gorsel: "" + t[0] + ".jpg",
       aciklama: yer.ad + ", " + t[1] + " (" + t[2] + ") belki böyle görünüyordu. Bu resim, EŞİK'teki kaynaklı bilgilerden yazılan bir tarifle yapay zekâya (Canva) çizdirildi. Fotoğraf ya da dönemin belgesi değildir: genel düzen kaynaklara dayanır, ama renkler, insanlar ve küçük ayrıntılar tahmindir. Gerçek görünüm ve dönemin belgeleri için üstteki diğer durakları seç.",
       belirsizlik: "Resmin tamamı tahminî bir canlandırmadır. Kaynaklarda yazmayan her şey (renkler, kalabalık, bitkiler, süslemeler) yapay zekânın seçimidir."
     });
@@ -4835,7 +4835,7 @@ const ucBoyut = (function () {
   let sira = 0;
 
   // ---- EŞİK ekibinin kendi modelleri (Sketchfab'e bağlı değil) ----
-  // Model, "modeller/<kimlik>.js" dosyasında base64 olarak durur; böylece
+  // Model, "<kimlik>.js" dosyasında base64 olarak durur; böylece
   // uygulama dosyadan (file://) açıldığında da yüklenebilir. Görüntüleyici:
   // Google'ın açık kaynaklı <model-viewer> bileşeni.
   const MODEL_GORUNTULEYICI = "https://cdn.jsdelivr.net/npm/@google/model-viewer@4.3.0/dist/model-viewer.min.js";

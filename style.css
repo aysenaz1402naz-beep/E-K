@@ -2,25 +2,25 @@
    Bilgisayarda (Windows/Mac) kendi Georgia ve Segoe UI yazı tipleri kullanılır.
    Bu yazı tipleri olmayan cihazlarda (Android telefonlar) uygulamayla gelen
    açık lisanslı benzerleri devreye girer: Georgia yerine Gelasio (Georgia'nın
-   ölçülerine göre çizilmiş), Segoe UI yerine Inter. Lisans: fontlar/OFL.txt */
+   ölçülerine göre çizilmiş), Segoe UI yerine Inter. Lisans: OFL.txt */
 
 @font-face { font-family: "Georgia"; font-style: normal; font-weight: 400; font-display: swap;
-  src: local("Georgia"), url("fontlar/Gelasio-Degisken.woff") format("woff"); }
+  src: local("Georgia"), url("Gelasio-Degisken.woff") format("woff"); }
 @font-face { font-family: "Georgia"; font-style: normal; font-weight: 700; font-display: swap;
-  src: local("Georgia Bold"), local("Georgia-Bold"), url("fontlar/Gelasio-Degisken.woff") format("woff"); }
+  src: local("Georgia Bold"), local("Georgia-Bold"), url("Gelasio-Degisken.woff") format("woff"); }
 @font-face { font-family: "Georgia"; font-style: italic; font-weight: 400; font-display: swap;
-  src: local("Georgia Italic"), local("Georgia-Italic"), url("fontlar/Gelasio-Italik-Degisken.woff") format("woff"); }
+  src: local("Georgia Italic"), local("Georgia-Italic"), url("Gelasio-Italik-Degisken.woff") format("woff"); }
 @font-face { font-family: "Georgia"; font-style: italic; font-weight: 700; font-display: swap;
-  src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"), url("fontlar/Gelasio-Italik-Degisken.woff") format("woff"); }
+  src: local("Georgia Bold Italic"), local("Georgia-BoldItalic"), url("Gelasio-Italik-Degisken.woff") format("woff"); }
 
 @font-face { font-family: "Segoe UI"; font-style: normal; font-weight: 400; font-display: swap;
-  src: local("Segoe UI"), local("SegoeUI"), url("fontlar/Inter-400.woff") format("woff"); }
+  src: local("Segoe UI"), local("SegoeUI"), url("Inter-400.woff") format("woff"); }
 @font-face { font-family: "Segoe UI"; font-style: normal; font-weight: 500; font-display: swap;
-  src: local("Segoe UI"), local("SegoeUI"), url("fontlar/Inter-500.woff") format("woff"); }
+  src: local("Segoe UI"), local("SegoeUI"), url("Inter-500.woff") format("woff"); }
 @font-face { font-family: "Segoe UI"; font-style: normal; font-weight: 600; font-display: swap;
-  src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"), url("fontlar/Inter-600.woff") format("woff"); }
+  src: local("Segoe UI Semibold"), local("SegoeUI-Semibold"), url("Inter-600.woff") format("woff"); }
 @font-face { font-family: "Segoe UI"; font-style: normal; font-weight: 700; font-display: swap;
-  src: local("Segoe UI Bold"), local("SegoeUI-Bold"), url("fontlar/Inter-700.woff") format("woff"); }
+  src: local("Segoe UI Bold"), local("SegoeUI-Bold"), url("Inter-700.woff") format("woff"); }
 
 /* Genel renkler */
 
