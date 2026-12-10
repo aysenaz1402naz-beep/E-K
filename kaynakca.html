@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kaynakça | EŞİK</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="simgeler/apple-touch-icon.png">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="apple-mobile-web-app-title" content="EŞİK">
+  <meta name="mobile-web-app-capable" content="yes">
+  <link rel="stylesheet" href="style.css?v=42">
+</head>
+<body class="kaynakca-sayfasi">
+
+  <main class="kaynakca-icerik">
+    <header class="sayfa-ust">
+      <a class="geri-dugmesi" href="index.html" aria-label="EŞİK ana sayfasına dön">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5m6-6-6 6 6 6"/></svg>
+      </a>
+      <div class="kaynakca-baslik">
+        <h1>Kaynakça</h1>
+        <p>Uygulamada kullanılan bilgi, görsel ve model kaynakları</p>
+      </div>
+      <a class="sayfa-logo" href="index.html" aria-label="EŞİK ana sayfa"><img src="favicon.svg" alt=""><span>EŞİK</span></a>
+    </header>
+
+    <div class="kaynakca-arama">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="search" id="kaynak-ara" placeholder="Kaynak veya tarihî yer ara…" aria-label="Kaynak veya tarihî yer ara">
+    </div>
+
+    <div class="kaynakca-sekmeler" role="tablist" aria-label="Kaynak türü"></div>
+
+    <!-- Kaynaklar veri.js'teki listelerden kaynakca.js ile oluşturulur -->
+    <ul id="site-kaynakcasi" class="kaynak-listesi" aria-live="polite"></ul>
+    <p class="kaynakca-bos" hidden>Aramana uygun kaynak bulunamadı.</p>
+
+    <p class="kaynakca-not">Yer sayfalarındaki küçük numaralar, bu listedeki ilgili kaynağa götürür. Bütün kaynaklara son kez 25 Kasım 2026'da bakıldı.</p>
+  </main>
+
+  <script src="veri.js?v=42"></script>
+  <script src="kaynakca.js?v=42"></script>
+</body>
+</html>

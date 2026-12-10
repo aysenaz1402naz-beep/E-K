@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>EŞİK | Geçmişe Açılan Pencere</title>
+  <meta name="description" content="Türkiye'nin kültürel mirasını etkileşimli haritalar, geçmişin canlandırmaları, 3B modeller ve eğitici oyunlarla keşfet; her bilgi kaynağıyla.">
+
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="simgeler/apple-touch-icon.png">
+  <meta name="theme-color" content="#faf6f0">
+  <meta name="apple-mobile-web-app-title" content="EŞİK">
+  <meta name="mobile-web-app-capable" content="yes">
+  <!-- Fotoğraf sunucularına bağlantıyı erkenden kur (fotoğraflar daha hızlı gelir) -->
+  <link rel="preconnect" href="https://upload.wikimedia.org">
+  <link rel="preconnect" href="https://iiif.archive.org">
+  <!-- Manşetin ilk fotoğrafı: telefonda 960, bilgisayarda 1280 piksel -->
+  <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Aspendos_Amphitheatre.jpg/960px-Aspendos_Amphitheatre.jpg" media="(max-width: 760px)" fetchpriority="high">
+  <link rel="preload" as="image" href="https://upload.wikimedia.org/wikipedia/commons/thumb/6/60/Aspendos_Amphitheatre.jpg/1280px-Aspendos_Amphitheatre.jpg" media="(min-width: 761px)" fetchpriority="high">
+  <link rel="stylesheet" href="style.css?v=42">
+</head>
+
+<body>
+  <!-- Üst bölüm -->
+  <header class="ust-menu">
+    <button
+      class="simge-dugmesi"
+      type="button"
+      aria-label="Menüyü aç"
+      aria-controls="kategori-menusu"
+      aria-expanded="false"
+      id="menu-dugmesi"
+    >
+      ☰
+    </button>
+
+    <a class="logo" href="index.html" aria-label="EŞİK ana sayfa">
+  <span class="esik-kemer" aria-hidden="true">
+    <span class="kemer-yayi"></span>
+    <span class="kemer-sutun sol-sutun"></span>
+    <span class="kemer-sutun sag-sutun"></span>
+  </span>
+
+  <span>EŞİK</span>
+</a>
+
+    <form class="arama" role="search">
+      <label class="gizli-etiket" for="arama-kutusu">
+        Tarihî yer veya şehir ara
+      </label>
+
+      <button type="submit" class="arama-simge" aria-label="Ara">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      </button>
+
+      <input
+        id="arama-kutusu"
+        type="search"
+        placeholder="Bir yer veya şehir ara…"
+      >
+    </form>
+
+    <button type="button" class="simge-dugmesi favori-dugmesi" id="favoriler-ac" aria-label="Favorilerim" title="Favorilerim">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>
+    </button>
+
+    <span class="ust-ayrac" aria-hidden="true"></span>
+
+    <button type="button" class="hesap-dugmesi" id="hesabim-ac">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>
+      <span class="hesap-dugmesi-yazi">Hesabım</span>
+    </button>
+  </header>
+
+  <!-- Açılır menü -->
+  <!-- Menü açıldığında sayfanın üzerini kaplayan katman -->
+<div id="menu-katmani" hidden>
+  <aside
+    id="kategori-menusu"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="kategori-basligi"
+  >
+    <div class="menu-basligi">
+      <h2 id="kategori-basligi">Kategoriler</h2>
+
+      <button
+        id="menu-kapat"
+        type="button"
+        aria-label="Menüyü kapat"
+      >
+        ×
+      </button>
+    </div>
+
+    <div id="kategori-listesi"></div>
+
+    <button id="tum-yerler" type="button">
+      Tüm yerleri göster →
+    </button>
+  </aside>
+</div>
+  <main class="sayfa">
+    <!-- Büyük görsel alanı -->
+    <section class="manset" aria-labelledby="manset-baslik">
+      <div class="manset-icerik">
+        <p class="ust-baslik">EŞİK İLE KEŞFET</p>
+
+        <h1 id="manset-baslik">Geçmişin izinde</h1>
+
+        <p>Kültürel mirası haritalar, canlandırmalar, 3B modeller ve oyunlarla keşfet.</p>
+
+        <a class="ana-dugme manset-incele" href="#one-cikanlar">İncele</a>
+      </div>
+      <p class="manset-yer" aria-live="polite"></p>
+    </section>
+    <div class="manset-kontrolleri" role="group" aria-label="Manşet fotoğrafları">
+      <div class="manset-noktalar"></div>
+      <button type="button" class="manset-durdur" aria-label="Fotoğraf geçişini durdur" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg>
+      </button>
+    </div>
+
+    <!-- Telefonda: rota ekranına götüren şerit (bilgisayarda gizli; orada rota formu ana sayfada) -->
+    <button type="button" class="rota-serit">
+      <svg class="rota-serit-simge" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13Z"/><circle cx="14" cy="17" r="3"/><path d="M36 20s-5-4.5-5-8.5a5 5 0 0 1 10 0c0 4-5 8.5-5 8.5Z"/><path d="M14 34c0 6 8 8 14 6s8-10 8-14" stroke-dasharray="3 3"/></svg>
+      <span class="rota-serit-yazi"><strong>Zamanıma Göre Rota</strong><small>Zamanını seç, rotanı hazırlayalım</small></span>
+      <svg class="rota-serit-sutun" viewBox="0 0 60 48" aria-hidden="true"><path d="M4 44h52M10 44V18M22 44V18M7 18h18M8 14h16M38 44V24M50 44V24M35 24h18M36 20h16"/></svg>
+      <span class="rota-serit-ok" aria-hidden="true">›</span>
+    </button>
+
+    <!-- Kategoriler -->
+    <section class="kategoriler" aria-label="Kategorilere göre keşfet">
+      <button type="button">Antik Kentler</button>
+      <button type="button">Tarihî Camiler</button>
+      <button type="button">Manastırlar</button>
+      <button type="button">Kaleler</button>
+    </section>
+
+    <!-- Rota alanı -->
+   <section class="rota-alani" aria-labelledby="rota-baslik">
+  <div class="rota-tanitim">
+    <svg class="rota-simge" viewBox="0 0 48 48" aria-hidden="true"><path d="M14 30s-8-7-8-13a8 8 0 0 1 16 0c0 6-8 13-8 13Z"/><circle cx="14" cy="17" r="3"/><path d="M36 20s-5-4.5-5-8.5a5 5 0 0 1 10 0c0 4-5 8.5-5 8.5Z"/><path d="M14 34c0 6 8 8 14 6s8-10 8-14" stroke-dasharray="3 3"/></svg>
+    <div>
+      <h2 id="rota-baslik">Zamanıma Göre Rota</h2>
+      <p>Zamanını seç, keşif rotanı hazırlayalım.</p>
+    </div>
+    <svg class="rota-sutunlar" viewBox="0 0 220 110" aria-hidden="true"><path d="M20 104h180M30 98h40M40 98V44M60 98V44M34 44h32M36 40h28M100 98h40M110 98V30M130 98V30M104 30h32M106 26h28M104 22h32M160 98h40M170 98V54M190 98V54M164 54h32M166 50h28M8 104c10-6 20-6 30 0M180 104c10-8 22-8 32 0"/><path d="M150 78c6-10 18-12 26-6M78 70c4-8 14-10 20-4" opacity=".6"/></svg>
+  </div>
+
+  <form id="rota-formu">
+    <div class="rota-secimleri">
+
+      <!-- Başlangıç noktası -->
+      <div class="rota-grubu">
+        <label for="rota-baslangic">Başlangıç noktası</label>
+
+        <!-- Hazır noktalar veri.js'teki baslangicNoktalari listesinden eklenir -->
+        <div class="rota-baslangic-satiri">
+          <select id="rota-baslangic" name="baslangic" required>
+            <option value="" disabled selected>Başlangıç noktanı seç</option>
+            <option value="konum">📍 Konumumu kullan</option>
+          </select>
+          <button type="button" class="rota-konum-dugmesi">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.5"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/></svg>
+            Konumumu kullan
+          </button>
+        </div>
+      </div>
+
+      <!-- Ulaşım şekli -->
+      <fieldset class="rota-grubu">
+        <legend>Ulaşım</legend>
+
+        <div class="rota-secenekler">
+          <label class="rota-secim">
+            <input
+              type="radio"
+              name="ulasim"
+              value="yuruyerek"
+              checked
+            >
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="13" cy="4" r="2"/><path d="m9 21 2-6 3 3v3M8 12l2-4 4 1 2 3h3M10 8l-1 5 2 2"/></svg>Yürüyerek</span>
+          </label>
+
+          <label class="rota-secim">
+            <input
+              type="radio"
+              name="ulasim"
+              value="arabayla"
+            >
+            <span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16v3M19 16v3M4 16h16v-4l-2-5H6l-2 5v4ZM4 12h16"/><circle cx="7.5" cy="14" r=".5"/><circle cx="16.5" cy="14" r=".5"/></svg>Arabayla</span>
+          </label>
+        </div>
+      </fieldset>
+
+      <!-- Süre -->
+      <fieldset class="rota-grubu">
+        <legend>Ne kadar zamanın var?</legend>
+
+        <div class="rota-secenekler">
+          <label class="rota-secim">
+            <input type="radio" name="sure" value="60">
+            <span>1 saat</span>
+          </label>
+
+          <label class="rota-secim">
+            <input type="radio" name="sure" value="120">
+            <span>2 saat</span>
+          </label>
+
+          <label class="rota-secim">
+            <input type="radio" name="sure" value="180" checked>
+            <span>3 saat</span>
+          </label>
+
+          <label class="rota-secim">
+            <input type="radio" name="sure" value="240">
+            <span>Yarım gün · 4 saat</span>
+          </label>
+
+          <label class="rota-secim">
+            <input type="radio" name="sure" value="ozel">
+            <span>Kendim belirle</span>
+          </label>
+        </div>
+
+        <div id="ozel-sure-alani" hidden>
+          <label for="ozel-sure">Süre, dakika olarak</label>
+
+          <input
+            id="ozel-sure"
+            type="number"
+            min="15"
+            max="1440"
+            step="1"
+            placeholder="Örneğin 150"
+            disabled
+          >
+        </div>
+      </fieldset>
+
+      <!-- Gezilecek yer türleri -->
+      <fieldset class="rota-grubu">
+        <legend>Neleri gezmek istersin?</legend>
+
+        <div class="rota-secenekler">
+          <label class="rota-secim">
+            <input
+              type="checkbox"
+              name="yer-turu"
+              value="antik"
+              checked
+            >
+            <span>Antik kentler ve tiyatrolar</span>
+          </label>
+
+          <label class="rota-secim">
+            <input type="checkbox" name="yer-turu" value="cami">
+            <span>Tarihî camiler</span>
+          </label>
+
+          <label class="rota-secim">
+            <input type="checkbox" name="yer-turu" value="manastir">
+            <span>Manastırlar</span>
+          </label>
+
+          <label class="rota-secim">
+            <input type="checkbox" name="yer-turu" value="kale">
+            <span>Kaleler</span>
+          </label>
+
+          <label class="rota-secim">
+            <input type="checkbox" name="yer-turu" value="magara">
+            <span>Tarihî mağaralar</span>
+          </label>
+        </div>
+      </fieldset>
+    </div>
+
+    <div class="rota-alt-satir">
+      <label class="rota-donus">
+        <input id="rota-donus" type="checkbox" name="donus">
+        <span>Başlangıç noktasına geri dön</span>
+      </label>
+
+      <p class="ikincil-yazi">
+        Seçersen dönüş süresi de toplam süreye dahil edilir.
+      </p>
+
+      <p class="ikincil-yazi rota-tahmin-notu">Ulaşım ve ziyaret süreleri tahminîdir.</p>
+
+      <button class="rota-olustur" type="button">
+        Rotamı oluştur →
+      </button>
+    </div>
+
+    <p id="rota-durum" class="ikincil-yazi" role="status">
+      Seçimlerini yap; ayırdığın süreye en çok yeri sığdıran rotayı hesaplayalım.
+    </p>
+
+    <div id="rota-sonuc" aria-live="polite" hidden></div>
+  </form>
+</section>
+
+    <!-- Yer kartları -->
+    <section id="one-cikanlar" aria-labelledby="yerler-baslik">
+      <div class="bolum-basligi">
+        <h2 id="yerler-baslik">Öne çıkan yerler</h2>
+        <button type="button" class="tumunu-gor">Tümünü gör ›</button>
+      </div>
+
+      <!-- Tüm Yerler / Favoriler ekranında: süzme ve sıralama -->
+      <div class="suzgec" hidden>
+        <div class="suzgec-ust">
+          <button type="button" class="suzgec-ac" aria-expanded="false" aria-controls="suzgec-paneli">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18M6 12h12M10 19h4"/></svg>
+            Süz <span class="suzgec-sayi" hidden></span>
+          </button>
+          <label class="suzgec-sirala">
+            <span>Sırala</span>
+            <select id="suzgec-sirala">
+              <option value="onerilen">Önerilen</option>
+              <option value="ad">Ada göre (A–Z)</option>
+              <option value="sure-kisa">Gezi süresi: kısadan uzuna</option>
+              <option value="sure-uzun">Gezi süresi: uzundan kısaya</option>
+              <option value="yakin">Bana en yakın</option>
+            </select>
+          </label>
+        </div>
+        <div class="suzgec-paneli" id="suzgec-paneli" hidden>
+          <div class="suzgec-satir">
+            <label><span>İl</span><select id="suzgec-il"></select></label>
+            <label><span>İlçe</span><select id="suzgec-ilce"></select></label>
+            <label><span>Tür</span><select id="suzgec-tur"></select></label>
+            <label><span>Gezi süresi</span>
+              <select id="suzgec-sure">
+                <option value="">Hepsi</option>
+                <option value="0-60">1 saate kadar</option>
+                <option value="61-120">1–2 saat</option>
+                <option value="121-9999">2 saatten uzun</option>
+              </select>
+            </label>
+          </div>
+          <fieldset class="suzgec-ozellikler">
+            <legend>Özellikler</legend>
+            <button type="button" data-ozellik="model" aria-pressed="false">3B modeli olan</button>
+            <button type="button" data-ozellik="pencere" aria-pressed="false">Geçmişe Açılan Pencere</button>
+            <button type="button" data-ozellik="efsane" aria-pressed="false">Efsanesi olan</button>
+            <button type="button" data-ozellik="saat" aria-pressed="false">Ziyaret saati belli</button>
+          </fieldset>
+          <button type="button" class="suzgec-temizle">Süzgeci temizle</button>
+        </div>
+        <p class="suzgec-not" role="status"></p>
+      </div>
+
+      <!-- Kartlar veri.js listesinden script.js ile oluşturulur -->
+      <div class="yer-kartlari"></div>
+    </section>
+
+    <!-- Özellikler -->
+    <section class="ozellikler" aria-label="EŞİK deneyimleri">
+      <article class="ozellik-karti pencere-karti">
+        <div class="ozellik-yazi">
+          <h2>Geçmişe Açılan Pencere</h2>
+          <p>Tarihî yapıların bugününü, aynı açıdan geçmiş görünümleriyle karşılaştır.</p>
+          <p class="kp-alt-not">Örnek: Aspendos Tiyatrosu'nun bugünü ve Roma dönemi canlandırması, çizgiyle karşılaştırmalı.</p>
+          <button type="button" class="ozellik-dugmesi" id="pencere-ac"><span class="uzun-yazi">Dünü ve bugünü karşılaştır</span><span class="kisa-yazi">Karşılaştır</span> ›</button>
+        </div>
+        <div class="ozellik-gorsel kp-pencere" aria-hidden="true"></div>
+      </article>
+
+      <article class="ozellik-karti oyun-karti">
+        <div class="ozellik-yazi">
+          <h2>Mini Oyunlar</h2>
+          <p>Yapboz, eşleştirme ve bilgi testiyle tarihî yerleri oynayarak tanı.</p>
+          <ul class="kp-oyun-etiketleri" aria-label="Oyunlar">
+            <li class="kp-yapboz">Yapboz</li><li class="kp-eslestirme">Eşleştirme</li><li class="kp-bilgi">Bilgi Testi</li>
+          </ul>
+          <button type="button" class="ozellik-dugmesi" id="oyunlar-ac">Şimdi oyna ›</button>
+        </div>
+        <div class="ozellik-gorsel kp-oyun" aria-hidden="true"></div>
+      </article>
+    </section>
+  </main>
+
+  <footer class="alt-bolum">
+    <div class="alt-ust">
+      <a class="alt-logo" href="index.html" aria-label="EŞİK ana sayfa"><img src="favicon.svg" alt=""><span>EŞİK</span></a>
+      <div class="alt-sosyal">
+        <span class="alt-sosyal-simgeler" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r=".8"/></svg>
+          <svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="m10 9 5 3-5 3V9Z"/></svg>
+          <svg viewBox="0 0 24 24"><path d="M4 4l16 16M20 4 4 20"/></svg>
+        </span>
+        <span class="alt-sosyal-yazi">Sosyal hesaplar yakında</span>
+      </div>
+    </div>
+
+    <div class="alt-sutunlar">
+      <section aria-labelledby="alt-kesfet">
+        <h3 id="alt-kesfet"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Keşfet</h3>
+        <button type="button" data-alt="tum-yerler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9 12 4l9 5M4 9h16M5 20h14M3 22h18M6 12v6M10 12v6M14 12v6M18 12v6"/></svg>Tarihî Yerler</button>
+        <a href="#rota-baslik"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="19" r="2"/><path d="M19 9s-3-2.7-3-5a3 3 0 0 1 6 0c0 2.3-3 5-3 5Z"/><path d="M7 19h7a3 3 0 0 0 0-6h-4a3 3 0 0 1 0-6h4" stroke-dasharray="2 2"/></svg>Zamanıma Göre Rota</a>
+        <button type="button" data-alt="pencere"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V10a7 7 0 0 1 14 0v11ZM5 15h14M12 3v18"/></svg>Geçmişe Açılan Pencere</button>
+        <button type="button" data-alt="oyunlar"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2" y="7" width="20" height="11" rx="5"/><path d="M7 10v4M5 12h4M15.5 11.5h.01M18 13.5h.01"/></svg>Mini Oyunlar</button>
+      </section>
+
+      <section aria-labelledby="alt-proje">
+        <h3 id="alt-proje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6c4-2 7-1 9 1 2-2 5-3 9-1v12c-4-2-7-1-9 1-2-2-5-3-9-1V6Z"/><path d="M12 7v12"/></svg>Proje ve Kaynakça</h3>
+        <button type="button" data-bilgi="proje"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21V11M12 11C12 6 8 4 4 5c0 4 3 7 8 6ZM12 13c0-4 3-6 8-6 0 4-3 7-8 6Z"/></svg>Proje Hakkında</button>
+        <a href="kaynakca.html" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5C8 2 4 3 2 4v16c4-2 7-1 10 1 3-2 6-3 10-1V4c-2-1-6-2-10 1Zm0 0v16"/></svg>Kaynakça ↗</a>
+        <button type="button" data-bilgi="sss"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Sık Sorulan Sorular</button>
+        <button type="button" data-bilgi="gizlilik"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3 4 6v6c0 5 3.5 8 8 9 4.5-1 8-4 8-9V6l-8-3Z"/><path d="m9 12 2 2 4-4"/></svg>Gizlilik</button>
+        <button type="button" data-bilgi="aydinlatma"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 3h7l4 4v14H7z"/><path d="M14 3v4h4M10 12h5M10 16h5"/></svg>Aydınlatma Metni</button>
+        <button type="button" data-bilgi="kosullar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4M9 11h7M9 15h7M9 19h4"/></svg>Kullanım Koşulları</button>
+      </section>
+
+      <section aria-labelledby="alt-hesap">
+        <h3 id="alt-hesap"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Hesap</h3>
+        <button type="button" data-hesap="favoriler"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/></svg>Hesabım</button>
+        <button type="button" data-alt="favoriler"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8L12 21l8.8-8.6a5.5 5.5 0 0 0 0-7.8Z"/></svg>Favorilerim</button>
+        <button type="button" data-hesap="istenen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12v18l-6-4-6 4V3Z"/></svg>Gitmek İstediklerim</button>
+      </section>
+    </div>
+
+    <blockquote class="ataturk-sozu">
+      <p>“Tarih yazmak, tarih yapmak kadar mühimdir. Yazan yapana sadık kalmazsa değişmeyen hakikat, insanlığı şaşırtacak bir mahiyet alır.”</p>
+      <cite>Mustafa Kemal Atatürk · 1931</cite>
+    </blockquote>
+
+    <div class="alt-kapanis">
+      <small>© 2026 EŞİK</small>
+      <small class="alt-mobil"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></svg>Mobil sürüm planlanıyor</small>
+    </div>
+  </footer>
+
+  <!-- Proje hakkında, SSS, Gizlilik -->
+  <dialog class="bilgi-penceresi" aria-labelledby="bilgi-baslik">
+    <header class="sayfa-ust">
+      <button type="button" class="geri-dugmesi bilgi-kapat" aria-label="Kapat"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button>
+      <h2 id="bilgi-baslik"></h2>
+      <span class="sayfa-logo" aria-hidden="true"><img src="favicon.svg" alt=""><span>EŞİK</span></span>
+    </header>
+    <div class="bilgi-icerik"></div>
+  </dialog>
+
+  <script src="firebase-ayarlari.js?v=42"></script>
+  <script src="sunucu.js?v=42"></script>
+  <script src="veri.js?v=42"></script>
+  <script src="script.js?v=42"></script>
+  <script src="asistan.js?v=42"></script>
+  <script src="gorev.js?v=42"></script>
+</body>
+</html>

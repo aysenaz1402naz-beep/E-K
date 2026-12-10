@@ -1,0 +1,16 @@
+eski-surum/
+# Eski yerel fotoğraflar yayımlanmaz; tahminî canlandırmalar yayımlanır
+gorseller/*
+!gorseller/tahmini/
+*.jpg.jpg
+Desktop.ini
+Thumbs.db
+
+# Yalnızca bilgisayarda kalacak çalışma dosyaları (siteye gerekmez)
+Claude outputs/
+3B-calisma/*
+!3B-calisma/*.py
+# Anket ve başvuru belgeleri (okul ve öğrenci bilgisi içerir)
+anket/
+# İndirilip klasöre taşınan kopyalar
+esik-tahmini-*.jpg
